@@ -2,7 +2,7 @@
 name: microsprite
 description: When the user wants to draw, animate, edit, save or share pixel art or a sprite, or asks for a game sprite, an animated icon, a GIF or a sprite sheet. Also when they mention Microsprite, "my sprites", their sprite account or profile, a microsprite.com link, or sprites for the game or app in this project.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Microsprite
@@ -25,7 +25,9 @@ The connector draws into and reads from the account that signed in. It can't rea
    - Draw with clear shapes: a dark outline, a base colour, one or two shades for light and shadow.
    - Leave transparent space around the subject so it reads as a sprite, not a filled square.
 3. **Animate with frames.** Pass a list of frames for an animation. Keep what doesn't move identical between frames and change only what moves. 2 to 8 frames at 6 to 12 fps covers most loops (idle, bounce, blink, walk).
-4. **Using it in the project?** Image links work only for public sprites. If the user wants the file in their project and is happy to share the sprite, make it public, then download `https://microsprite.com/embed/<id>.png?s=1` (a sprite sheet, frames side by side; `s` is the scale: 1, 4, 8 or 16) or `.gif` (the animation) into the project's assets. Otherwise they can export either from the editor.
+   - **Hold a frame** with `durations`: one time in milliseconds per frame, 0 to follow `fps`. `"fps": 8, "durations": [800, 0, 0]` holds the first frame, like an eye open before a blink.
+   - **Several animations in one sprite?** Name runs of frames with `tags`, counted from 0 with `to` included: `[{"name": "idle", "from": 0, "to": 3}, {"name": "walk", "from": 4, "to": 9}]`. Game engines read them from the sheet's JSON.
+4. **Using it in the project?** Image links work only for public sprites. If the user wants the file in their project and is happy to share the sprite, make it public, then download `https://microsprite.com/embed/<id>.png?s=1` (a sprite sheet, frames side by side; `s` is the scale: 1, 4, 8 or 16) or `.gif` (the animation) into the project's assets. For a game engine, also download `https://microsprite.com/embed/<id>.json?s=1` with the same `s`: each frame's position in the sheet, its time and the tags, in the JSON array layout that Phaser loads with `this.load.atlas` and most engines can import. Otherwise they can export either from the editor.
 5. **Give it a short title,** like "gold coin" or "slime bounce". It's shown in their account, on their profile and in link previews.
 6. **`create_sprite`.** New sprites are always private. Give the user the title and the `url` the tool returns, so they can open it in the editor.
 
@@ -33,7 +35,7 @@ The connector draws into and reads from the account that signed in. It can't rea
 
 1. Load it with `get_sprite`. It returns rows and a palette in the same shape `create_sprite` takes.
 2. Change what the user asked for and keep the rest. Pass the full rows back to `update_sprite`; the sprite keeps its id and link.
-3. To change only the title, speed or visibility, pass just `title`, `fps` or `public`.
+3. To change only the title, speed, frame times, tags or visibility, pass just `title`, `fps`, `durations`, `tags` or `public`. Pass `[]` to clear `durations` or `tags`.
 
 ## Share
 
