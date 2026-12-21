@@ -1,0 +1,24 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: JSON parses
+        run: jq empty .cursor-plugin/plugin.json mcp.json
+      - name: Versions match
+        run: |
+          plugin=$(jq -r .version .cursor-plugin/plugin.json)
+          skill=$(sed -n 's/^  version: //p' skills/microsprite/SKILL.md)
+          echo "plugin=$plugin skill=$skill"
+          [ "$plugin" = "$skill" ]
+      - name: Logo exists
+        run: test -f "$(jq -r .logo .cursor-plugin/plugin.json)"
+      - name: No forbidden files
+        run: |
+          ! find . -name .DS_Store -o -type l -not -path './.git/*' | grep .

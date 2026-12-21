@@ -1,0 +1,14 @@
+{
+  "name": "microsprite",
+  "version": "1.0.0",
+  "description": "Draw, animate and save pixel art sprites from Cursor. Open them in the Microsprite editor, export a GIF or sprite sheet for your game, and share a link.",
+  "author": {
+    "name": "Microsprite",
+    "email": "support@microsprite.com"
+  },
+  "homepage": "https://microsprite.com",
+  "repository": "https://github.com/Microsprite/cursor-plugin",
+  "license": "MIT",
+  "keywords": ["microsprite", "pixel-art", "sprites", "sprite-animation", "gif", "sprite-sheet", "game-assets", "gamedev", "mcp"],
+  "logo": "assets/logo.svg"
+}
