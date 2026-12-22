@@ -26,7 +26,7 @@ Free accounts hold 20 sprites; sprite packs add more.
 - `skills/microsprite/SKILL.md`: tells the agent when to reach for Microsprite and how to draw good sprites with it (sizes, palettes, frames, sharing).
 - `.cursor-plugin/plugin.json`: the plugin manifest.
 
-Not on Cursor? See [Microsprite/agent-plugin](https://github.com/Microsprite/agent-plugin) for Claude, ChatGPT, Codex and others. Any MCP client can also connect straight to the server: https://microsprite.com/docs#agents
+Not on Cursor? See [Microsprite/agent-plugin](https://github.com/Microsprite/agent-plugin) for Claude, ChatGPT, Codex and others. Any MCP client can also connect straight to the server: https://microsprite.com/docs/agents
 
 ## Try it locally
 
