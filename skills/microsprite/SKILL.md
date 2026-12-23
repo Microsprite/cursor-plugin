@@ -52,7 +52,7 @@ The connector draws into and reads from the account that signed in. It can't rea
 
 ## Limits
 
-A free account holds 20 sprites. Each $10 sprite pack adds 1,000 sprites and unlocks canvases with a 128 side. Up to 64 frames per sprite and 8 layers (30 frames and 4 layers when a side is 128), 1 to 24 fps, titles up to 60 characters. If a tool returns a limit, tell the user and point them to Account in the editor; don't work around it.
+A free account holds 20 sprites. Each sprite pack (10 US dollars) adds 1,000 sprites and unlocks canvases with a 128 side. Up to 64 frames per sprite and 8 layers (30 frames and 4 layers when a side is 128), 1 to 24 fps, titles up to 60 characters. If a tool returns a limit, tell the user and point them to Account in the editor; don't work around it.
 
 ## Care
 
