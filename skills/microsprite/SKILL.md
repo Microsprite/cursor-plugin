@@ -2,12 +2,12 @@
 name: microsprite
 description: When the user wants to draw, animate, edit, save or share pixel art or a sprite, or asks for a game sprite, an animated icon, a GIF or a sprite sheet. Also when they mention Microsprite, "my sprites", their sprite account or profile, a microsprite.com link, or sprites for the game or app in this project.
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Microsprite
 
-Microsprite is a pixel art and sprite animation editor at https://microsprite.com. Sprites are square canvases (16, 32, 48 or 64 pixels; 128 with a sprite pack) with one or more frames. The user's sprites live in their Microsprite account, where they can open them in the editor, keep drawing, and export a GIF or a PNG sprite sheet.
+Microsprite is a pixel art and sprite animation editor at https://microsprite.com. Sprites are square or rectangular canvases, each side 16, 32, 48 or 64 pixels (128 with a sprite pack), with one or more frames and optional layers. The user's sprites live in their Microsprite account, where they can open them in the editor, keep drawing, and export a GIF or a PNG sprite sheet.
 
 The connector draws into and reads from the account that signed in. It can't reach anyone else's sprites.
 
@@ -19,13 +19,14 @@ The connector draws into and reads from the account that signed in. It can't rea
 
 ## Draw a sprite
 
-1. **Plan it small.** Pick the size first. 16 × 16 suits icons and items, 32 × 32 characters and most game sprites, 48 or 64 detailed scenes. Use as few colours as the subject needs, usually 4 to 12.
-2. **Write rows and a palette.** Each frame is a list of row strings, one character per pixel, and the palette maps characters to hex colours. Use `.` mapped to `null` for transparent.
-   - Every frame needs exactly `size` rows of exactly `size` characters. Count them. A wrong length is the most common error.
-   - Draw with clear shapes: a dark outline, a base colour, one or two shades for light and shadow.
+1. **Plan it small.** Pick the size first. 16 × 16 suits icons and items, 32 × 32 characters and most game sprites, 48 or 64 detailed scenes. Pass `size` for a square, or `width` and `height` for a rectangle: 64 × 32 for a wide scene or a vehicle, 32 × 64 for a tall character or a tree. Use as few colors as the subject needs, usually 4 to 12.
+2. **Write rows and a palette.** Each frame is a list of row strings, one character per pixel, and the palette maps characters to hex colors. Use `.` mapped to `null` for transparent.
+   - Every frame needs exactly `size` rows of exactly `size` characters; for a rectangle, `height` rows of `width` characters. Count them. A wrong length is the most common error.
+   - Draw with clear shapes: a dark outline, a base color, one or two shades for light and shadow.
    - Leave transparent space around the subject so it reads as a sprite, not a filled square.
 3. **Animate with frames.** Pass a list of frames for an animation. Keep what doesn't move identical between frames and change only what moves. 2 to 8 frames at 6 to 12 fps covers most loops (idle, bounce, blink, walk).
    - **Hold a frame** with `durations`: one time in milliseconds per frame, 0 to follow `fps`. `"fps": 8, "durations": [800, 0, 0]` holds the first frame, like an eye open before a blink.
+   - **Parts that change on their own?** Pass `layers` instead of `rows`, bottom layer first, such as a body, then an outfit: `[{"name": "body", "rows": [...]}, {"name": "hat", "rows": [...]}]`. Higher layers cover lower ones, every layer has the same number of frames, and the palette is shared. Up to 8 layers, or 4 when a side is 128.
    - **Several animations in one sprite?** Name runs of frames with `tags`, counted from 0 with `to` included: `[{"name": "idle", "from": 0, "to": 3}, {"name": "walk", "from": 4, "to": 9}]`. Game engines read them from the sheet's JSON.
 4. **Using it in the project?** Image links work only for public sprites. If the user wants the file in their project and is happy to share the sprite, make it public, then download `https://microsprite.com/embed/<id>.png?s=1` (a sprite sheet, frames side by side; `s` is the scale: 1, 4, 8 or 16) or `.gif` (the animation) into the project's assets. For a game engine, also download `https://microsprite.com/embed/<id>.json?s=1` with the same `s`: each frame's position in the sheet, its time and the tags, in the JSON array layout that Phaser loads with `this.load.atlas` and most engines can import. Otherwise they can export either from the editor.
 5. **Give it a short title,** like "gold coin" or "slime bounce". It's shown in their account, on their profile and in link previews.
@@ -33,15 +34,17 @@ The connector draws into and reads from the account that signed in. It can't rea
 
 ## Edit a sprite
 
-1. Load it with `get_sprite`. It returns rows and a palette in the same shape `create_sprite` takes.
+1. Load it with `get_sprite`. It returns rows and a palette in the same shape `create_sprite` takes, and the canvas `width` and `height`.
 2. Change what the user asked for and keep the rest. Pass the full rows back to `update_sprite`; the sprite keeps its id and link.
+   - **If the result lists `layerNames`, the sprite has layers.** Load them with `get_sprite` and `"layers": true`, then change only the layer you need: `update_sprite` with `layer` (its name, or its number from 0 at the bottom) and `rows` for that layer, one frame of rows per frame of the sprite. The other layers stay as they are. A new name adds a layer on top, and `layer` with `"visible": false` hides one.
+   - Full `rows` replace the whole picture and merge the layers into one. Use them on a layered sprite only when the user wants it redrawn as one picture.
 3. To change only the title, speed, frame times, tags or visibility, pass just `title`, `fps`, `durations`, `tags` or `public`. Pass `[]` to clear `durations` or `tags`.
 
 ## Share
 
 - Sprites stay private until the user asks to share or publish. Then `update_sprite` with `public: true`.
 - A public sprite's `url` works for anyone, it appears on the user's profile (microsprite.com/<username>, once they've picked a username), and anyone can open it in the editor and remix their own copy.
-- For a website, give the `embed` link: `https://microsprite.com/embed/<id>?kind=gif&scale=8`. `kind` is `gif` (animated) or `png` (sprite sheet); `scale` is 1, 4, 8 or 16. Size the iframe to the sprite size times the scale.
+- For a website, give the `embed` link: `https://microsprite.com/embed/<id>?kind=gif&scale=8`. `kind` is `gif` (animated) or `png` (sprite sheet); `scale` is 1, 4, 8 or 16. Size the iframe to the sprite's width and height times the scale.
 
 ## Delete
 
@@ -49,7 +52,7 @@ The connector draws into and reads from the account that signed in. It can't rea
 
 ## Limits
 
-A free account holds 20 sprites. Each $10 sprite pack adds 1,000 sprites and unlocks 128 × 128 canvases. Up to 64 frames per sprite (30 at 128 × 128), 1 to 24 fps, titles up to 60 characters. If a tool returns a limit, tell the user and point them to Account in the editor; don't work around it.
+A free account holds 20 sprites. Each $10 sprite pack adds 1,000 sprites and unlocks canvases with a 128 side. Up to 64 frames per sprite and 8 layers (30 frames and 4 layers when a side is 128), 1 to 24 fps, titles up to 60 characters. If a tool returns a limit, tell the user and point them to Account in the editor; don't work around it.
 
 ## Care
 
