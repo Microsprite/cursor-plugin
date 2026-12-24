@@ -2,7 +2,7 @@
 name: microsprite
 description: When the user wants to draw, animate, edit, save or share pixel art or a sprite, or asks for a game sprite, an animated icon, a GIF or a sprite sheet. Also when they mention Microsprite, "my sprites", their sprite account or profile, a microsprite.com link, or sprites for the game or app in this project.
 metadata:
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # Microsprite
@@ -15,7 +15,7 @@ The connector draws into and reads from the account that signed in. It can't rea
 
 - **No Microsprite tools?** The MCP server isn't connected or signed in. Ask the user to open Cursor Settings → MCP, turn on the microsprite server and choose Login, then sign in with Google or email when the browser opens.
 - **Drawing? Just draw.** When the user asks for a sprite, call `create_sprite` right away. Don't list their sprites first.
-- **Look things up only when asked.** `list_sprites` for their sprites, `get_sprite` to load one, `get_account` for how many they've saved and their limits.
+- **Look things up only when asked.** `list_sprites` for their sprites (newest first, a page at a time: when it returns `nextCursor`, call it again with that `cursor` for older ones), `get_sprite` to load one, `get_account` for how many they've saved and their limits.
 
 ## Draw a sprite
 
@@ -52,7 +52,7 @@ The connector draws into and reads from the account that signed in. It can't rea
 
 ## Limits
 
-A free account holds 20 sprites. Each sprite pack (10 US dollars) adds 1,000 sprites and unlocks canvases with a 128 side. Up to 64 frames per sprite and 8 layers (30 frames and 4 layers when a side is 128), 1 to 24 fps, titles up to 60 characters. If a tool returns a limit, tell the user and point them to Account in the editor; don't work around it.
+A free account holds 20 sprites. Each sprite pack (10 US dollars) adds 1,000 sprites and unlocks canvases with a 128 side. Up to 64 frames per sprite and 8 layers (30 frames and 4 layers when a side is 128), 1 to 24 fps, titles up to 60 characters. Agents can make up to 300 changes and 1,000 reads an hour. If a tool returns a limit, tell the user and point them to Account in the editor; don't work around it.
 
 ## Care
 
