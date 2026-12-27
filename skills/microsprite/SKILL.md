@@ -2,7 +2,7 @@
 name: microsprite
 description: When the user wants to draw, animate, edit, save or share pixel art or a sprite, or asks for a game sprite, an animated icon, a GIF or a sprite sheet. Also when they mention Microsprite, "my sprites", their sprite account or profile, a microsprite.com link, or sprites for the game or app in this project.
 metadata:
-  version: 1.3.1
+  version: 1.3.2
 ---
 
 # Microsprite
@@ -29,7 +29,7 @@ The connector draws into and reads from the account that signed in. It can't rea
    - **Hold a frame** with `durations`: one time in milliseconds per frame, 0 to follow `fps`. `"fps": 8, "durations": [800, 0, 0]` holds the first frame, like an eye open before a blink.
    - **Parts that change on their own?** Pass `layers` instead of `rows`, bottom layer first, such as a body, then an outfit: `[{"name": "body", "rows": [...]}, {"name": "hat", "rows": [...]}]`. Higher layers cover lower ones, every layer has the same number of frames, and the palette is shared. Up to 8 layers, or 4 when a side is 96 or 128.
    - **Several animations in one sprite?** Name runs of frames with `tags`, counted from 0 with `to` included: `[{"name": "idle", "from": 0, "to": 3}, {"name": "walk", "from": 4, "to": 9}]`. Game engines read them from the sheet's JSON.
-4. **Using it in the project?** Image links work only for public sprites. If the user wants the file in their project and is happy to share the sprite, make it public, then download `https://microsprite.com/embed/<id>.png?s=1` (a sprite sheet, frames side by side; `s` is the scale: 1, 4, 8 or 16) or `.gif` (the animation) into the project's assets. For a game engine, also download `https://microsprite.com/embed/<id>.json?s=1` with the same `s`: each frame's position in the sheet, its time and the tags, in the JSON array layout. Phaser loads it with `this.load.aseprite`, and `this.anims.createFromAseprite` turns the tags into animations. For Godot, the user exports **Sheet for Godot** from the editor's Export menu: the sheet plus a SpriteFrames file with each tag as an animation. Private sprites can be exported from the editor the same way.
+4. **Using it in the project?** Image links work only for public sprites. If the user wants the file in their project and is happy to share the sprite, make it public, then download `https://microsprite.com/embed/<id>.png?s=1` (a sprite sheet, frames side by side; `s` is the scale: 1, 4, 8 or 16) or `.webp` (the animation) into the project's assets. For a game engine, also download `https://microsprite.com/embed/<id>.json?s=1` with the same `s`: each frame's position in the sheet, its time and the tags, in the JSON array layout. Phaser loads it with `this.load.aseprite`, and `this.anims.createFromAseprite` turns the tags into animations. For Godot, the user exports **Sheet for Godot** from the editor's Export menu: the sheet plus a SpriteFrames file with each tag as an animation. Private sprites can be exported from the editor the same way.
 5. **Give it a short title,** like "gold coin" or "slime bounce". It's shown in their account, on their profile and in link previews.
 6. **`create_sprite`.** New sprites are always private. Give the user the title and the `url` the tool returns, so they can open it in the editor.
 
@@ -45,7 +45,7 @@ The connector draws into and reads from the account that signed in. It can't rea
 
 - Sprites stay private until the user asks to share or publish. Then `update_sprite` with `public: true`.
 - A public sprite's `url` works for anyone, it appears on the user's profile (microsprite.com/<username>, once they've picked a username), and anyone can open it in the editor and remix their own copy.
-- For a website, give the `embed` link: `https://microsprite.com/embed/<id>?kind=gif&scale=8`. `kind` is `gif` (animated) or `png` (sprite sheet); `scale` is 1, 4, 8 or 16. Size the iframe to the sprite's width and height times the scale.
+- For a website, give the `embed` link: `https://microsprite.com/embed/<id>?scale=8`, a page showing the animation. `scale` is 1, 4, 8 or 16. Size the iframe to the sprite's width and height times the scale.
 - For a game, the editor's Export menu has **Sheet + JSON for games**, which Phaser can load with each tag as an animation, and **Sheet for Godot**, a Godot 4 SpriteFrames file with each tag as an animation.
 
 ## Delete
