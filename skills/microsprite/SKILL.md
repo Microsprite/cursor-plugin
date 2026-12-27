@@ -2,7 +2,7 @@
 name: microsprite
 description: When the user wants to draw, animate, edit, save or share pixel art or a sprite, or asks for a game sprite, an animated icon, a GIF or a sprite sheet. Also when they mention Microsprite, "my sprites", their sprite account or profile, a microsprite.com link, or sprites for the game or app in this project.
 metadata:
-  version: 1.2.1
+  version: 1.3.0
 ---
 
 # Microsprite
@@ -15,12 +15,13 @@ The connector draws into and reads from the account that signed in. It can't rea
 
 - **No Microsprite tools?** The MCP server isn't connected or signed in. Ask the user to open Cursor Settings → MCP, turn on the microsprite server and choose Login, then sign in with Google or email when the browser opens.
 - **Drawing? Just draw.** When the user asks for a sprite, call `create_sprite` right away. Don't list their sprites first.
-- **Look things up only when asked.** `list_sprites` for their sprites, `get_sprite` to load one, `get_account` for how many they've saved and their limits.
+- **Look things up only when asked.** `list_sprites` for their sprites, `get_sprite` to load one, `get_account` for how many they've saved and their limits, `list_palettes` for the palettes they saved in the editor.
 
 ## Draw a sprite
 
 1. **Plan it small.** Pick the size first. 16 × 16 suits icons and items, 32 × 32 characters and most game sprites, 48 or 64 detailed scenes. Pass `size` for a square, or `width` and `height` for a rectangle: 64 × 32 for a wide scene or a vehicle, 32 × 64 for a tall character or a tree. Use as few colors as the subject needs, usually 4 to 12.
 2. **Write rows and a palette.** Each frame is a list of row strings, one character per pixel, and the palette maps characters to hex colors. Use `.` mapped to `null` for transparent.
+   - **One of their palettes?** When the user names a palette they saved ("use my Forest tones palette"), call `list_palettes` and pass that palette's `palette` object as is. Draw only with its colors.
    - Every frame needs exactly `size` rows of exactly `size` characters; for a rectangle, `height` rows of `width` characters. Count them. A wrong length is the most common error.
    - Draw with clear shapes: a dark outline, a base color, one or two shades for light and shadow.
    - Leave transparent space around the subject so it reads as a sprite, not a filled square.
@@ -45,6 +46,7 @@ The connector draws into and reads from the account that signed in. It can't rea
 - Sprites stay private until the user asks to share or publish. Then `update_sprite` with `public: true`.
 - A public sprite's `url` works for anyone, it appears on the user's profile (microsprite.com/<username>, once they've picked a username), and anyone can open it in the editor and remix their own copy.
 - For a website, give the `embed` link: `https://microsprite.com/embed/<id>?kind=gif&scale=8`. `kind` is `gif` (animated) or `png` (sprite sheet); `scale` is 1, 4, 8 or 16. Size the iframe to the sprite's width and height times the scale.
+- For a game, the editor's Export menu has **Sheet + JSON for games**, which Phaser can load with each tag as an animation, and **Sheet for Godot**, a Godot 4 SpriteFrames file with each tag as an animation.
 
 ## Delete
 
